@@ -1,6 +1,6 @@
 ﻿# Analisi qualità dell’aria
 
-Piccolo progetto Python derivato da `mappa_json.py` e `mappa_pm25.py`. Produce mappe HTML interattive e report statistici da misure ambientali.
+Progetto Python derivato da `mappa_json.py` e `mappa_pm25.py`. Produce mappe HTML interattive e report statistici da misure ambientali.
 
 ## Funzioni
 
@@ -51,3 +51,7 @@ I CSV per la mappa devono contenere `ladata`, `orario` e `PM2.5` (data `gg/mm/aa
 
 `dati/` per input, `output/` per report e mappe. Gli input originali non vengono duplicati qui: usa percorsi espliciti.
 
+
+## Crediti
+
+Progetto realizzato in collaborazione con l'[Istituto di Tecnologie e Intelligenza Ambientale (ITIAm)](https://www.cnr.it/it/istituto/046/istituto-di-tecnologie-e-intelligenza-ambientale-itiam).
