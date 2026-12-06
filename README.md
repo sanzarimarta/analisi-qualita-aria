@@ -1,0 +1,53 @@
+﻿# Analisi qualità dell’aria
+
+Piccolo progetto Python derivato da `mappa_json.py` e `mappa_pm25.py`. Produce mappe HTML interattive e report statistici da misure ambientali.
+
+## Funzioni
+
+- Mappa da JSON: visualizza i percorsi selezionabili nel browser; il menu “Colora per” permette di cambiare variabile e aggiorna colori e tooltip. Le variabili incluse si indicano con `--metrics` (PM10 predefinito).
+- Mappa PM2.5: abbina CSV temporale e punti GPX tramite interpolazione dei timestamp.
+- Analisi JSON/CSV: statistiche per file e percorso, normalizzazione in tabelle, medie orarie e individuazione di possibili valori anomali con criterio IQR.
+
+## Requisiti
+
+Python 3.10 o successivo:
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
+
+## Report statistici
+
+Analizza un singolo JSON o una cartella (anche ricorsiva):
+
+```powershell
+python .\analizza_dati.py --json "C:\percorso\misure.json" -o .\output
+python .\analizza_dati.py --json "C:\percorso\json" -o .\output
+```
+
+Analizza CSV singoli o in cartella:
+
+```powershell
+python .\analizza_dati.py --csv "C:\percorso\misure.csv" -o .\output
+python .\analizza_dati.py --csv "C:\percorso\csv" -o .\output
+```
+
+Puoi passare entrambi gli input nella stessa esecuzione. Il CSV deve avere `ladata` e `orario`; tutte le colonne numeriche diventano metriche. Per i JSON si leggono le misure nel campo `misurazioni` e i metadati `timestamp` e `id_path`.
+
+I report includono statistiche descrittive (conteggio, media, mediana, deviazione standard, minimo e massimo), medie orarie e righe potenzialmente anomale secondo la regola 1,5×IQR. Sono controlli esplorativi: gli outlier non sono automaticamente errori del sensore.
+
+## Mappe
+
+```powershell
+python .\mappa_json.py "C:\percorso\misure.json" --metrics PM10 PM1 CO2 -o .\output\mappa_percorsi.html --max-gap-km 2
+python .\mappa_pm25.py "C:\percorso\misure.csv" "C:\percorso\traccia.gpx" --timezone Europe/Rome -o .\output\mappa_pm25.html
+```
+
+I CSV per la mappa devono contenere `ladata`, `orario` e `PM2.5` (data `gg/mm/aaaa`, ora `HH:MM:SS`). Il GPX deve avere punti con timestamp. La cartografia di sfondo richiede Internet.
+
+## Cartelle
+
+`dati/` per input, `output/` per report e mappe. Gli input originali non vengono duplicati qui: usa percorsi espliciti.
+

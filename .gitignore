@@ -1,0 +1,16 @@
+# Ambienti Python e cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Output generati e dati personali/di misura
+output/*
+!output/.gitkeep
+dati/*
+!dati/.gitkeep
+
+# File di configurazione e credenziali locali
+.env
+config.json
+*.token
