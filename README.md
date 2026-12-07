@@ -81,6 +81,10 @@ La mappa propone le variabili disponibili tra `CO2`, `TCO2`, `RHCO2`, `PM1`, `PM
 
 Il CSV deve contenere `ladata`, `orario` (data `gg/mm/aaaa`, ora `HH:MM:SS`) e una o più colonne delle variabili elencate. Il GPX deve avere almeno due punti con timestamp. La cartografia di sfondo richiede una connessione Internet.
 
+L’allineamento usa il timestamp assoluto di ogni punto GPX (`trkpt/time`) e converte data e ora locali del CSV nel fuso indicato da `--timezone` (predefinito `Europe/Rome`), poi in UTC. Il calcolo normalizza gli orari in secondi relativi, così non dipende dalla precisione interna (microsecondi o nanosecondi) usata dalle librerie.
+
+Se gli intervalli temporali di CSV e GPX non si sovrappongono, il programma si interrompe indicando entrambi gli intervalli in UTC. Se una parte del percorso cade fuori dalla copertura del CSV, stampa un avviso e mantiene per quella parte il valore del campione più vicino. 
+
 Le mappe sono file HTML interattivi. Se non specifichi `-o`, i file sono creati nella cartella corrente (`mappa_percorsi.html` e `mappa_csv_gpx.html`).
 
 ## Output generati
