@@ -41,14 +41,14 @@ Analizza un singolo JSON o una cartella (anche ricorsiva):
 
 ```powershell
 .\.venv\Scripts\python.exe .\analizza_dati.py --json "C:\percorso\misure.json" -o .\output
-.\.venv\Scripts\python.exe .\analizza_dati.py --json "C:\percorso\json" -o .\output
+.\.venv\Scripts\python.exe .\analizza_dati.py --json "C:\percorso\cartella_json" -o .\output
 ```
 
 Analizza CSV singoli o in cartella:
 
 ```powershell
 .\.venv\Scripts\python.exe .\analizza_dati.py --csv "C:\percorso\misure.csv" -o .\output
-.\.venv\Scripts\python.exe .\analizza_dati.py --csv "C:\percorso\csv" -o .\output
+.\.venv\Scripts\python.exe .\analizza_dati.py --csv "C:\percorso\cartella_csv" -o .\output
 ```
 
 Puoi passare entrambi gli input nella stessa esecuzione. Il CSV deve avere `ladata` e `orario`; tutte le colonne numeriche diventano metriche. Per i JSON si leggono le misure nel campo `misurazioni` e i metadati `timestamp` e `id_path`.
@@ -57,16 +57,31 @@ I report includono statistiche descrittive (conteggio, media, mediana, deviazion
 
 ## Mappe
 
+### Da JSON
+
+Per includere automaticamente tutte le misure numeriche presenti nel file:
+
 ```powershell
-.\.venv\Scripts\python.exe .\mappa_json.py "C:\percorso\misure.json" --metrics PM10 PM1 CO2 -o .\output\mappa_percorsi.html --max-gap-km 2
-.\.venv\Scripts\python.exe .\mappa_pm25.py "C:\percorso\misure.csv" "C:\percorso\traccia.gpx" --timezone Europe/Rome -o .\output\mappa_pm25.html
+.\.venv\Scripts\python.exe .\mappa_json.py "C:\percorso\misure.json" -o .\output\mappa_percorsi.html
 ```
 
-I CSV per la mappa devono contenere `ladata`, `orario` e `PM2.5` (data `gg/mm/aaaa`, ora `HH:MM:SS`). Il GPX deve avere punti con timestamp. La cartografia di sfondo richiede Internet.
+Nel browser puoi cambiare percorso e variabile. Il gradiente va dal verde (valori bassi) al rosso scuro (valori alti); la legenda mostra la variabile selezionata e il suo intervallo. Per includere solo alcune misure, ad esempio:
 
-## Cartelle
+```powershell
+.\.venv\Scripts\python.exe .\mappa_json.py "C:\percorso\misure.json" --metrics CO2 PM10 Altitude -o .\output\mappa_percorsi.html
+```
 
-`dati/` per input, `output/` per report e mappe. Gli input originali non vengono duplicati qui: usa percorsi espliciti.
+### Da CSV e GPX
+
+```powershell
+.\.venv\Scripts\python.exe .\mappa_csv_gpx.py "C:\percorso\misure.csv" "C:\percorso\traccia.gpx" --timezone Europe/Rome -o .\output\mappa_csv_gpx.html
+```
+
+La mappa propone le variabili disponibili tra `CO2`, `TCO2`, `RHCO2`, `PM1`, `PM2.5`, `PM4`, `PM10`, `RHPM`, `TPM`, `VOCi` e `NOXi`. Sono mostrate solo quelle presenti nel CSV con almeno una misura numerica valida. Cambiare variabile aggiorna percorso, valori nei tooltip e legenda.
+
+Il CSV deve contenere `ladata`, `orario` (data `gg/mm/aaaa`, ora `HH:MM:SS`) e una o più colonne delle variabili elencate. Il GPX deve avere almeno due punti con timestamp. La cartografia di sfondo richiede una connessione Internet.
+
+Le mappe sono file HTML interattivi. Se non specifichi `-o`, i file sono creati nella cartella corrente (`mappa_percorsi.html` e `mappa_csv_gpx.html`).
 
 ## Output generati
 
@@ -86,6 +101,10 @@ I report statistici vengono scritti nella cartella indicata con `-o` (predefinit
 I file `andamento_orario_*.csv` aggregano le misure valide per ora. Il report IQR è generato per i JSON; gli outlier sono possibili anomalie da verificare, non errori certi.
 
 Le mappe sono file HTML interattivi, salvati nel percorso specificato con `-o` (predefiniti: `mappa_percorsi.html` e `mappa_pm25.html` nella cartella corrente). La mappa JSON consente di selezionare percorso e variabile nel browser. La mappa PM2.5 mostra il tracciato GPX colorato in base ai valori interpolati dal CSV.
+
+## Cartelle
+
+`dati/` per input, `output/` per report e mappe. Gli input originali non vengono duplicati qui: usa percorsi espliciti.
 
 ## Crediti
 
