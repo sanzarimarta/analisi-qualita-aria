@@ -68,6 +68,24 @@ I CSV per la mappa devono contenere `ladata`, `orario` e `PM2.5` (data `gg/mm/aa
 
 `dati/` per input, `output/` per report e mappe. Gli input originali non vengono duplicati qui: usa percorsi espliciti.
 
+## Output generati
+
+I report statistici vengono scritti nella cartella indicata con `-o` (predefinita: `output/`). Se analizzi JSON e CSV insieme, vengono creati entrambi i gruppi di report.
+
+| File | Contenuto |
+| --- | --- |
+| `misure_json_normalizzate.csv` | Misure JSON appiattite in righe, con timestamp, ID percorso e file sorgente. |
+| `statistiche_json_per_file.csv` | Conteggio, media, mediana, deviazione standard, minimo e massimo per metrica e file JSON. |
+| `statistiche_json_per_percorso.csv` | Le stesse statistiche raggruppate per ID percorso. |
+| `andamento_orario_json.csv` | Media delle misure per ora, usando i timestamp JSON convertiti in UTC. |
+| `possibili_anomalie_iqr.csv` | Valori JSON fuori dall’intervallo Q1−1,5×IQR / Q3+1,5×IQR, con i limiti calcolati per metrica. |
+| `misure_csv_normalizzate.csv` | Righe CSV con timestamp ricomposto da `ladata` e `orario`, più file sorgente e nome percorso. |
+| `statistiche_csv_per_file.csv` | Statistiche descrittive per metrica e file CSV. |
+| `andamento_orario_csv.csv` | Media delle misure CSV per ora, secondo gli orari riportati nei file. |
+
+I file `andamento_orario_*.csv` aggregano le misure valide per ora. Il report IQR è generato per i JSON; gli outlier sono possibili anomalie da verificare, non errori certi.
+
+Le mappe sono file HTML interattivi, salvati nel percorso specificato con `-o` (predefiniti: `mappa_percorsi.html` e `mappa_pm25.html` nella cartella corrente). La mappa JSON consente di selezionare percorso e variabile nel browser. La mappa PM2.5 mostra il tracciato GPX colorato in base ai valori interpolati dal CSV.
 
 ## Crediti
 
